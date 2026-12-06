@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { Bot as BotIcon, Sparkles as SparkIcon } from "lucide-react";
 import { Notice, readJson } from "@/components/ui";
 
 type Action = Record<string, unknown> & { kind: "create_template" | "add_emails" | "send" };
@@ -43,7 +44,11 @@ export default function AssistantPage() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const timezone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", []);
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [entries, busy]);
+  // Scroll only the chat box (not the whole page), and only once there is a conversation.
+  useEffect(() => {
+    if (entries.length === 0 && !busy) return;
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [entries, busy]);
 
   async function ask(text: string) {
     const content = text.trim();
@@ -105,28 +110,39 @@ export default function AssistantPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-10rem)] flex-col">
+    <div className="flex h-[calc(100vh-10rem)] min-h-[440px] flex-col supports-[height:100dvh]:h-[calc(100dvh-9rem)]">
       <div className="mb-4">
         <h2 className="text-2xl font-bold text-slate-900">AI assistant</h2>
         <p className="mt-1 text-sm text-slate-600">Tell it what to do in your own words — e.g. “these are the emails, send them the Eid offer template”. Nothing is sent until you press Confirm.</p>
       </div>
       {error && <Notice kind="error">{error}</Notice>}
 
-      <div className="flex-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex-1 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
         {entries.length === 0 && (
-          <div className="py-8 text-center">
-            <p className="text-slate-600">Try one of these:</p>
+          <div className="py-6 text-center">
+            <div className="relative mx-auto mb-5 grid h-20 w-20 place-items-center sm:mb-6 sm:h-28 sm:w-28">
+              <span className="absolute inset-0 rounded-full bg-gradient-to-br from-emerald-400/40 to-indigo-500/40 animate-pulse-ring" />
+              <span className="absolute inset-3 rounded-full border border-emerald-200 animate-spin-slow" style={{ borderStyle: "dashed" }} />
+              <span className="relative grid h-14 w-14 place-items-center rounded-full sm:h-20 sm:w-20 bg-gradient-to-br from-emerald-400 via-teal-500 to-indigo-500 text-white shadow-glow-cyan animate-float-y">
+                <BotIcon size={30} />
+              </span>
+            </div>
+            <p className="font-display text-lg font-semibold text-slate-900">How can I help today?</p>
+            <p className="mt-1 text-sm text-slate-600">Try one of these:</p>
             <div className="mx-auto mt-4 flex max-w-2xl flex-col gap-2">
               {examples.map((example) => (
-                <button key={example} onClick={() => setInput(example)} className="rounded-xl border border-slate-200 px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50">{example}</button>
+                <button key={example} onClick={() => setInput(example)} className="fx-lift group flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm text-slate-700 hover:border-blue-300 hover:text-slate-900"><SparkIcon size={15} className="shrink-0 text-blue-700 transition-transform duration-500 group-hover:rotate-180" />{example}</button>
               ))}
             </div>
           </div>
         )}
         <div className="space-y-4">
           {entries.map((entry, index) => (
-            <div key={index} className={entry.role === "user" ? "flex justify-end" : "flex justify-start"}>
-              <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${entry.role === "user" ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-900"}`}>
+            <div key={index} className={`msg-in flex items-end gap-2 ${entry.role === "user" ? "justify-end" : "justify-start"}`}>
+              {entry.role !== "user" && (
+                <span className="mb-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-indigo-500 text-white shadow-glow"><BotIcon size={15} /></span>
+              )}
+              <div className={`max-w-[85%] px-4 py-3 text-sm ${entry.role === "user" ? "rounded-2xl rounded-br-md bg-blue-700 text-white" : "rounded-2xl rounded-bl-md border border-slate-200 bg-slate-100 text-slate-900"}`}>
                 <div className="whitespace-pre-wrap break-words">{entry.role === "user" ? displayText(entry.content) : entry.content}</div>
                 {entry.actions && (
                   <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-slate-800">
@@ -165,7 +181,12 @@ export default function AssistantPage() {
               </div>
             </div>
           ))}
-          {busy && <div className="text-sm text-slate-500">Thinking…</div>}
+          {busy && (
+            <div className="msg-in flex items-end gap-2">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-indigo-500 text-white shadow-glow"><BotIcon size={15} /></span>
+              <div className="typing rounded-2xl rounded-bl-md border border-slate-200 bg-slate-100 px-4 py-3" aria-label="Thinking"><span /><span /><span /></div>
+            </div>
+          )}
           <div ref={bottomRef} />
         </div>
       </div>

@@ -93,7 +93,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="gradient-border mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-deep">
       <div className="mb-8 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-700">Qordic</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-900">Welcome back</h1>

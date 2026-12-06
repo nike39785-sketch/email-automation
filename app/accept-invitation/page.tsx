@@ -34,7 +34,7 @@ export default function AcceptInvitationPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <div className="gradient-border mx-auto w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-deep">
       <h1 className="text-2xl font-bold text-slate-900">Join a workspace</h1>
       <p className="mt-3 text-slate-600">Sign in using the invited email address, then accept the invitation.</p>
       {message && <p role="status" className="mt-4 text-sm text-slate-700">{message}</p>}

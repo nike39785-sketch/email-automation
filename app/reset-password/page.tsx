@@ -29,7 +29,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="gradient-border mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-deep">
       <h1 className="text-2xl font-bold text-slate-900">Set a new password</h1>
       <form onSubmit={submit} className="mt-6 space-y-4">
         <label className="block">

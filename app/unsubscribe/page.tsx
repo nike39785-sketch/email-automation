@@ -30,7 +30,7 @@ export default function UnsubscribePage() {
   }
 
   return (
-    <main className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <main className="gradient-border mx-auto w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-deep">
       <h1 className="text-2xl font-bold text-slate-900">Email preferences</h1>
       {state === "ready" && (
         <>
