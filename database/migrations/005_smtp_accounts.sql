@@ -1,0 +1,20 @@
+create table if not exists public.smtp_accounts (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  provider text not null default 'brevo',
+  host text not null default 'smtp-relay.brevo.com',
+  port integer not null default 587 check (port between 1 and 65535),
+  username text not null,
+  encrypted_password text not null,
+  sender_name text not null,
+  sender_email text not null,
+  reply_to_email text,
+  enabled boolean not null default false,
+  last_tested_at timestamptz,
+  last_test_ok boolean,
+  last_test_error text,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (workspace_id, provider)
+);

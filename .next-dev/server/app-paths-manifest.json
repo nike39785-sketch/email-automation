@@ -1,0 +1,18 @@
+{
+  "/api/data/[resource]/route": "app/api/data/[resource]/route.js",
+  "/send-email/page": "app/send-email/page.js",
+  "/api/smtp/route": "app/api/smtp/route.js",
+  "/smtp/page": "app/smtp/page.js",
+  "/api/settings/limits/route": "app/api/settings/limits/route.js",
+  "/workspaces/page": "app/workspaces/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/api/workspaces/members/route": "app/api/workspaces/members/route.js",
+  "/api/workspaces/route": "app/api/workspaces/route.js",
+  "/logs/page": "app/logs/page.js",
+  "/suppression/page": "app/suppression/page.js",
+  "/recipients/page": "app/recipients/page.js",
+  "/scheduled/page": "app/scheduled/page.js",
+  "/api/scheduled/route": "app/api/scheduled/route.js",
+  "/api/campaigns/route": "app/api/campaigns/route.js",
+  "/campaigns/page": "app/campaigns/page.js"
+}
